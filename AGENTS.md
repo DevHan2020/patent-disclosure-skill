@@ -63,7 +63,7 @@ python tests/test_cnipa_epub_chain.py 批处理  # 可带关键词参数
 - **`CLAUDE_SKILL_DIR`**：运行时平台会把它指向仓库根（含 `SKILL.md` 的目录）；命令里 `${CLAUDE_SKILL_DIR}/tools/...` 与本地 `./tools/...` 等价。
 - **mermaid_render.py 默认会先跑 `math_render` 再跑 mermaid**（`--no-math` 可跳），失败块保留围栏不中断，Word 仍照常尝试。所以改 `math_render.py` 会影响所有定稿。
 - **迭代门禁由 `merger.md`、`correction_handler.md` 文首的「执行门禁」小节 + 前置必读的 `iteration_context.md` 共同构成**，优先于其它。修改这些文件会直接改变 Agent 的迭代判定。
-- **文件名时间戳规则 `§7.3 第 5 点`**（`disclosure_builder.md`）贯穿首次定稿与迭代：凡落盘交付均须 `{发明名称}_{YYYYMMDDHHmmss}.md/.docx`，不覆盖旧稿。改动这条规则会影响 `iteration_dialog_log.py` 与多处 prompt 的引用。
+- **文件名时间戳规则 `§7.3 第 4 点`**（`disclosure_builder.md`）贯穿首次定稿与迭代：凡落盘交付均须 `{发明名称}_{YYYYMMDDHHmmss}.md/.docx`，不覆盖旧稿。改动这条规则会影响 `iteration_dialog_log.py` 与多处 prompt 的引用。
 
 ## 修改时的约定与雷区
 
@@ -73,7 +73,7 @@ python tests/test_cnipa_epub_chain.py 批处理  # 可带关键词参数
 - **stdout/stderr 编码约定**（`cnipa_epub_search.py`）：stdout 仅一行 `EPUB_HITS_JSON:` + UTF-8 JSON；`EPUB_*` 提示在 stderr 且为 ASCII，避免 PowerShell 把中文 stderr 当错误流。改动输出格式会破坏 Agent 的解析与降级判断。
 - **新增脚本**：依赖写进 `requirements.txt`（Office 类）或 `tools/requirements-cnipa.txt`（查新类），并在 `SKILL.md`「工具与数据来源」表与 `tools/README.md` 补一行；勿把密钥写入仓库。
 - **模板章节锚点**：交底书模板采用 11 章结构（零~十一），章节号锚点（5.4.1/5.5/第三章 3.2/第六章/第七章/第九至十一章 等）跨多处 prompt 引用。修改 `template_reference.md` 的章节编号时须同步刷新 `disclosure_builder.md`、`disclosure_self_check.md`、`merger.md`、`correction_handler.md`、`iteration_context.md`、`prior_art_search.md`、`SKILL.md`。
-- **正文脱敏**：正文涉及业务/行业/分类/数值时须脱敏（规则见 `template_reference.md` 脱敏检查表与 `disclosure_builder.md` §7.5），**不出现任何具体企业名称**。
+- **正文脱敏**：正文涉及业务/行业/分类/数值时须脱敏（规则见 `disclosure_builder.md` §7.5），**不出现任何具体企业名称**。
 - 在本仓库中用除必要专业名词外的简体中文撰写面向用户的文档与 prompt。
 
 ## 关键文件速查

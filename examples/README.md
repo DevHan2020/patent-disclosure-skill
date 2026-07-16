@@ -41,7 +41,7 @@
 
 5. **版本与迭代**
 
-   交付与迭代命名见 **`disclosure_builder.md` §7.3 第 5 点**；修订对话记录见 **`iteration_context.md`**。可选另存 `versions/` 非强制。
+   交付与迭代命名见 **`disclosure_builder.md` §7.3 第 4 点**；修订对话记录见 **`iteration_context.md`**。可选另存 `versions/` 非强制。
 
 6. **迭代模式（按意图，无需固定关键词）**
 
