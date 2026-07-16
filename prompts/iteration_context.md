@@ -14,7 +14,7 @@
 |------|------------|
 | 补充文档、扩展方案、合并新材料 | `merger.md` |
 | 指出错误、与事实/参数不符、风格或保护点调整 | `correction_handler.md` |
-| 用户已按 `disclosure_builder.md` §7.6 声明侧重点，仅需 **第五章权利要求书式强化**（取向须与本稿已有材料及第五、三章已写观点一致，**禁止**为交互而编造新场景） | `merger.md`（以最近定稿为基准，合并范围以第五章为主，必要时微调第四章与第五章衔接句） |
+| 用户已按 `disclosure_builder.md` §7.6 声明侧重点，仅需 **第六章权利要求书式强化**（取向须与本稿已有材料及第六、五章已写观点一致，**禁止**为交互而编造新场景） | `merger.md`（以最近定稿为基准，合并范围以第六章为主，必要时微调第七章与第六章衔接句） |
 
 ---
 
@@ -28,7 +28,7 @@
 **输出**
 
 - 合并或纠正后的全文写入**新文件**，不得默认覆盖旧稿：  
-  **`{规范化案件名}_{YYYYMMDDHHmmss}.md`** + **`mermaid_render.py` 生成的同名 `.docx`**。  
+  **`{发明名称}_{YYYYMMDDHHmmss}.md`** + **`mermaid_render.py` 生成的同名 `.docx`**。  
 - 与 **Step 7 首次定稿**为**同一命名规则**（凡落盘交付均带时间戳），详见 **`disclosure_builder.md` §7.3 第 5 点**。  
 - 旧版 `.md`/`.docx` 保留在同目录，便于对照（用户明确要求覆盖时再覆盖）。
 
@@ -51,7 +51,7 @@
 **推荐**：在写出交付文件并生成 Word 之后，执行 **`Bash`**：
 
 ```text
-python3 ${CLAUDE_SKILL_DIR}/tools/iteration_dialog_log.py --case-dir "{案件目录}" --kind merge --user "{用户说明摘要}" --summary "{摘要摘录}" --artifacts "{案件名_时间戳.md},{案件名_时间戳.docx}"
+python3 ${CLAUDE_SKILL_DIR}/tools/iteration_dialog_log.py --case-dir "{案件目录}" --kind merge --user "{用户说明摘要}" --summary "{摘要摘录}" --artifacts "{发明名称_时间戳.md},{发明名称_时间戳.docx}"
 ```
 
 `--kind` 纠正时用 `correct`。若无法执行脚本，须 **`Read`** 已有 `交底书修订对话记录.md`（若无则 **`Write`** 创建），再 **`StrReplace`** 或等价方式在文末**追加**与上表结构相同的一条（时间须真实）。

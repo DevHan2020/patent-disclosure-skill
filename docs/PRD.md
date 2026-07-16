@@ -25,7 +25,7 @@ Step 7  全文交底书（prompts/disclosure_builder.md + template_reference.md�
         ↓
 Step 8  内部自检（prompts/disclosure_self_check.md）→ 修订后交付
         ↓
-交付   用户产出目录下的 .md/.docx：**案件名 + 本地时间戳**（§7.3 第 5 点），**含首次定稿与每次迭代**，勿默认覆盖
+交付   用户产出目录下的 .md/.docx：**发明名称 + 本地时间戳**（§7.3 第 5 点），**含首次定稿与每次迭代**，勿默认覆盖
         ↓
 持续   意图为改已有稿时：补充材料（merger.md）/ 对话纠正（correction_handler.md）；规则同上；案件目录 **`交底书修订对话记录.md`** 逐条追加（含时间、用户说明摘要），见 `iteration_context.md`
 ```
@@ -46,8 +46,8 @@ Step 8  内部自检（prompts/disclosure_self_check.md）→ 修订后交付
 - Office 原材料（Word/PPT）：使用本仓库 `tools/docx_to_md.py`、`tools/pptx_to_md.py` 转换后再扫描（见 `SKILL.md`）。
 - 交底书正文**不得**包含「自检清单」章节。
 - 脱敏要求见 `disclosure_builder.md` / `template_reference.md`。
-- 查新结论须写入第一章并与技术问题、方案呼应；渠道与著录细则见 `prompts/prior_art_search.md`。
-- 交底书定稿须**同时**交付 Markdown 与 Word；文件名 **`{案件名}_{YYYYMMDDHHmmss}`**（§7.3 第 5 点，含首次与迭代）；`tools/mermaid_render.py` 默认调用 `md_to_docx.py`；Word 失败时允许人工补转（见 `tools/README.md`）。
+- 查新结论须写入第三章并与技术问题、方案呼应；渠道与著录细则见 `prompts/prior_art_search.md`。
+- 交底书定稿须**同时**交付 Markdown 与 Word；文件名 **`{发明名称}_{YYYYMMDDHHmmss}`**（§7.3 第 5 点，含首次与迭代）；`tools/mermaid_render.py` 默认调用 `md_to_docx.py`；Word 失败时允许人工补转（见 `tools/README.md`）。
 
 ## 5. 环境变量
 
