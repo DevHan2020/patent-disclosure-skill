@@ -61,6 +61,7 @@ allowed-tools: Read, Write, Edit, Grep, Glob, WebSearch, Bash
 | Step 6 | `prompts/disclosure_preview.md` | 全文前的摘要预览 |
 | Step 7 | `prompts/disclosure_builder.md` + `prompts/template_reference.md` | 交底书结构、脱敏、**符号与公式体例（§7.6）**与图示规范；**mermaid 与 5.4.1 符号/公式范例在 template_reference** |
 | Step 8 | `prompts/disclosure_self_check.md` | 内部自检，不写入正文 |
+| Step 9 | `prompts/search_report_builder.md` + `prompts/template_reference.md`（检索报告附录） | 专利检索报告生成（成对 Read，与 Step 7 惯例一致） |
 | 迭代 | `prompts/iteration_context.md` | 迭代意图、落盘命名、**修订对话记录 md**（含对话/记录时间） |
 | 迭代 | `prompts/merger.md` | 新材料增量合并；**文首含门禁**；输出 `{发明名称}_{时间戳}.md`/`.docx` |
 | 迭代 | `prompts/correction_handler.md` | 对话纠正；**文首含门禁**；输出 `{发明名称}_{时间戳}.md`/`.docx` |
@@ -76,6 +77,7 @@ allowed-tools: Read, Write, Edit, Grep, Glob, WebSearch, Bash
 5. **`Read`** `disclosure_preview.md` → 执行 Step 6；用户可跳过  
 6. **`Read`** `disclosure_builder.md` 与 **`Read`** `template_reference.md` → 执行 Step 7（**首次交付**的 `.md`/`.docx` 亦须 **`{发明名称}_{YYYYMMDDHHmmss}`**，§7.3 第 4 点）；交付对话中**须**按 **`disclosure_builder.md` §7.8** 补充「权利要求偏向点」建议交互（**仅对话**，不入正文）
 7. **`Read`** `disclosure_self_check.md` → 内部执行 Step 8，修订后交付  
+8. **`Read`** `search_report_builder.md` 与 **`Read`** `template_reference.md`（检索报告附录）→ 执行 Step 9（基于专利检索笔记 `专利检索笔记.md` 与定稿交底书生成检索报告，与交底书同目录交付，命名 `{发明名称}-检索报告_{YYYYMMDDHHmmss}.docx`，走 `md_to_docx.py` 不走 `mermaid_render.py`）
 
 **禁止**：交底书正文中包含「自检清单」章节；自检仅内部使用。
 
@@ -103,4 +105,5 @@ allowed-tools: Read, Write, Edit, Grep, Glob, WebSearch, Bash
 □ 脱敏、mermaid（定稿均已渲染为 PNG）、章节引用符合 template_reference；含公式时 **5.4.1 符号表、§7.6 体例**（维度下标、无字母多义、LaTeX 分隔符统一）及 **5.5 符号列同形** 已满足；**已交付 .md 与 .docx**，且**文件名符合 §7.3 第 4 点**（**凡交付均含**时间戳后缀）；**正文无**技能/示例仓库类文末脚注
 □ 定稿类对话已含 **`disclosure_builder.md` §7.8**「权利要求偏向点」建议交互（**不入正文**、**不捏造**未在稿内出现的保护取向）；迭代再走 merger 时见 **`iteration_context.md`** 表格补充行
 □ 自检在后台完成，正文无自检清单章节；含公式时已按 **`disclosure_self_check.md` §8.2** 复核**公式正确性与公式逻辑**（有误已在 Step 8 直接改稿）
+□ Step 9 检索报告已生成并落盘（命名 `{发明名称}-检索报告_{YYYYMMDDHHmmss}.docx`，走 `md_to_docx.py` 非走 `mermaid_render`）；著录项（申请人/申请日/申请号/公开日）已补全，缺失字段标[暂未获取]；他人著录项未脱敏、本发明方案概括沿用 §7.5；抬头已脱敏/占位；专利检索笔记 `专利检索笔记.md` 已落盘（分区齐全、每轮命中数与命中 pub_number 列表完整）
 ```

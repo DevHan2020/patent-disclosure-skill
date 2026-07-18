@@ -73,7 +73,12 @@ python tests/test_cnipa_epub_chain.py 批处理  # 可带关键词参数
 - **stdout/stderr 编码约定**（`cnipa_epub_search.py`）：stdout 仅一行 `EPUB_HITS_JSON:` + UTF-8 JSON；`EPUB_*` 提示在 stderr 且为 ASCII，避免 PowerShell 把中文 stderr 当错误流。改动输出格式会破坏 Agent 的解析与降级判断。
 - **新增脚本**：依赖写进 `requirements.txt`（Office 类）或 `tools/requirements-cnipa.txt`（查新类），并在 `SKILL.md`「工具与数据来源」表与 `tools/README.md` 补一行；勿把密钥写入仓库。
 - **模板章节锚点**：交底书模板采用 11 章结构（零~十一），章节号锚点（5.4.1/5.5/第三章 3.2/第六章/第七章/第九至十一章 等）跨多处 prompt 引用。修改 `template_reference.md` 的章节编号时须同步刷新 `disclosure_builder.md`、`disclosure_self_check.md`、`merger.md`、`correction_handler.md`、`iteration_context.md`、`prior_art_search.md`、`SKILL.md`。
+- **检索报告章节锚点**：检索报告模板采用 5 节结构（一~五，见 `template_reference.md` 附录），章节号锚点在 `template_reference.md` 附录与 `search_report_builder.md` 间引用。修改 `template_reference.md` 检索报告附录章节编号时须同步刷新 `search_report_builder.md`。
 - **正文脱敏**：正文涉及业务/行业/分类/数值时须脱敏（规则见 `disclosure_builder.md` §7.5），**不出现任何具体企业名称**。
+- **检索报告文件名**：检索报告落盘命名须为 `{发明名称}-检索报告_{YYYYMMDDHHmmss}.docx`（区别于交底书的 `{发明名称}_{YYYYMMDDHHmmss}`，保留模板"-检索报告"语义）；检索报告走 `md_to_docx.py`，不走 `mermaid_render.py`；临时 .md 不落盘。
+- **专利检索笔记**：案件目录下固定名 `专利检索笔记.md`，为非交付中间件，随 `outputs/` gitignore；迭代时覆盖**完整重写**含本轮全部表达式；不得写进交底书正文；**完全取代旧「查新笔记」概念**（脚本名/降级等内部元信息留 Agent 推理不落盘）。
+- **著录项脱敏边界**：检索报告中他人专利著录项（申请人/申请日/申请号/公开日）为公开著录信息，照实填写不脱敏；仅本发明技术方案概括沿用 §7.5；缺失字段标[暂未获取]。
+- **改 cnipa_epub_parse.py**：新增/修改著录项解析后，**务必跑** `tests/test_cnipa_epub_chain.py` 验证检索链路不崩；列表页 `div.item` 内 `div.info` 子区域含申请公布日/申请号/申请日/申请人等 `<dt>/<dd>` 著录项（已验证），缺失字段由 Agent 补全。
 - 在本仓库中用除必要专业名词外的简体中文撰写面向用户的文档与 prompt。
 
 ## 关键文件速查
@@ -85,6 +90,7 @@ python tests/test_cnipa_epub_chain.py 批处理  # 可带关键词参数
 | 专利点提炼/预览 | `prompts/patent_points_analyzer.md`, `prompts/disclosure_preview.md` |
 | 交底书章节写法/mermaid 体例 | `prompts/template_reference.md`, `prompts/disclosure_builder.md` |
 | 查新优先级/降级 | `prompts/prior_art_search.md` |
+| 专利检索报告生成 | `prompts/search_report_builder.md` |
 | 迭代门禁/落盘命名 | `prompts/iteration_context.md`, `prompts/merger.md`, `prompts/correction_handler.md` |
 
 ### tools/ 脚本

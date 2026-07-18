@@ -25,7 +25,9 @@ Step 7  全文交底书（prompts/disclosure_builder.md + template_reference.md�
         ↓
 Step 8  内部自检（prompts/disclosure_self_check.md）→ 修订后交付
         ↓
-交付   用户产出目录下的 .md/.docx：**发明名称 + 本地时间戳**（§7.3 第 4 点），**含首次定稿与每次迭代**，勿默认覆盖
+Step 9  专利检索报告（prompts/search_report_builder.md + template_reference.md 检索报告附录：基于专利检索笔记与定稿交底书合成，走 md_to_docx，命名 {发明名称}-检索报告_{时间戳}.docx）
+        ↓
+交付   用户产出目录下的 .md/.docx：**发明名称 + 本地时间戳**（§7.3 第 4 点），**含首次定稿与每次迭代**，勿默认覆盖；检索报告同目录交付，命名 `{发明名称}-检索报告_{时间戳}.docx`
         ↓
 持续   意图为改已有稿时：补充材料（merger.md）/ 对话纠正（correction_handler.md）；规则同上；案件目录 **`交底书修订对话记录.md`** 逐条追加（含时间、用户说明摘要），见 `iteration_context.md`
 ```
@@ -35,7 +37,7 @@ Step 8  内部自检（prompts/disclosure_self_check.md）→ 修订后交付
 | 路径 | 说明 |
 |------|------|
 | `SKILL.md` | 唯一入口：触发条件、工具映射、步骤与 prompts 引用 |
-| `prompts/` | 分步脚本化说明，由 Agent `Read` 后执行 |
+| `prompts/` | 分步脚本化说明，由 Agent `Read` 后执行（含 `search_report_builder.md` 检索报告生成） |
 | `tools/` | 可选脚本；含 `md_to_docx.py`、`docx_to_md.py`、`pptx_to_md.py`、`cnipa_epub_search.py`（查新一步；另 `cnipa_epub_crawler.py` / `cnipa_epub_parse.py`），见 `tools/README.md` |
 | `docs/` | PRD、架构学习笔记等 |
 | `outputs/` | 用户定稿导出目录；整目录由 `.gitignore` 忽略；可提交的脱敏范例放在 **`examples/`** |
@@ -48,6 +50,7 @@ Step 8  内部自检（prompts/disclosure_self_check.md）→ 修订后交付
 - 脱敏要求见 `disclosure_builder.md` / `template_reference.md`。
 - 查新结论须写入第三章并与技术问题、方案呼应；渠道与著录细则见 `prompts/prior_art_search.md`。
 - 交底书定稿须**同时**交付 Markdown 与 Word；文件名 **`{发明名称}_{YYYYMMDDHHmmss}`**（§7.3 第 4 点，含首次与迭代）；`tools/mermaid_render.py` 默认调用 `md_to_docx.py`；Word 失败时允许人工补转（见 `tools/README.md`）。
+- 检索报告须与交底书同目录交付，命名 `{发明名称}-检索报告_{YYYYMMDDHHmmss}.docx`（见 `search_report_builder.md`）；专利检索笔记 `专利检索笔记.md` 为案件目录下非交付中间件（随 `outputs/` gitignore），完全取代旧「查新笔记」概念。
 
 ## 5. 环境变量
 

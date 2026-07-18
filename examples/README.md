@@ -8,7 +8,7 @@
 
 ## 如何使用 `example_batch_job_scheduler` 跑出效果
 
-全流程产物（`patent_points.md`、`prior_art_notes.md`、`disclosure_preview.md`、带时间戳的交底书 `.md`/`.docx` 等）由技能在 **`outputs/{案件标识}/`** 生成；命名与版本规则见 **`disclosure_builder.md` §7.3**、**`iteration_context.md`**。
+全流程产物（`patent_points.md`、`专利检索笔记.md`、`disclosure_preview.md`、带时间戳的交底书 `.md`/`.docx`、检索报告 `{发明名称}-检索报告_{时间戳}.docx` 等）由技能在 **`outputs/{案件标识}/`** 生成；命名与版本规则见 **`disclosure_builder.md` §7.3**、**`search_report_builder.md`**、**`iteration_context.md`**。
 
 ### 方式 A：只看原材料（不跑 Agent）
 
@@ -36,12 +36,12 @@
 
 4. **验收「效果」**
 
-   - 打开你指定的输出目录（如 `outputs/某练习目录/`，整目录不提交 Git），检查是否生成专利点、查新笔记、摘要预览、交底书（**Markdown + Word**，文件名含 **发明名称 + 时间戳**）。
+   - 打开你指定的输出目录（如 `outputs/某练习目录/`，整目录不提交 Git），检查是否生成专利点、专利检索笔记、摘要预览、交底书（**Markdown + Word**，文件名含 **发明名称 + 时间戳**）与检索报告（命名含 **-检索报告_** 与时间戳）。
    - 定稿须经 `tools/mermaid_render.py`（需 Node.js、`tools` 下可选 `npm install`，以及 `pip install -r requirements.txt`）。Word 失败时按脚本 stderr 手动执行 `md_to_docx.py`。详见 `tools/README.md`。
 
 5. **版本与迭代**
 
-   交付与迭代命名见 **`disclosure_builder.md` §7.3 第 4 点**；修订对话记录见 **`iteration_context.md`**。可选另存 `versions/` 非强制。
+   交付与迭代命名见 **`disclosure_builder.md` §7.3 第 4 点**（交底书）与 **`search_report_builder.md`**（检索报告，命名 `{发明名称}-检索报告_{时间戳}.docx`）；修订对话记录见 **`iteration_context.md`**；专利检索笔记 `专利检索笔记.md` 为案件目录下非交付中间件。可选另存 `versions/` 非强制。
 
 6. **迭代模式（按意图，无需固定关键词）**
 

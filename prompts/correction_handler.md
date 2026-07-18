@@ -18,7 +18,8 @@
    - **保护点与表述**：第六章、第七章论点 → 与第五章对齐，避免矛盾。
 3. **落地修改**：形成纠正后全文，**写入新文件** **`{发明名称}_{YYYYMMDDHHmmss}.md`** 并经 `mermaid_render.py` 生成同名 `.docx`（§7.3 第 4 点）；**禁止**无必要大段重写无关章节；**勿默认覆盖**用户上一版文件名。
 4. **自检**：执行 `disclosure_self_check.md` 的 **8.2、8.3**。
-5. **对话记录**：按 **`iteration_context.md`**「修订对话记录」在案件目录追加 **`交底书修订对话记录.md`**（优先 **`tools/iteration_dialog_log.py --kind correct`**）。
+5. **对话记录**：按 **`iteration_context.md`**「修订对话记录」在案件目录追加 **`交底书修订对话记录.md`**（优先 **`tools/iteration_dialog_log.py --kind correct`**）；若本轮已重生成检索报告，**`--artifacts` 追加检索报告 `.docx` 文件名**。
+6. **检索报告同步重生成**：若本轮纠正作为定稿交付，按 **`iteration_context.md`** 建议执行顺序第 6 步处理检索报告（查新/区别论述变化时须更新专利检索笔记与报告；纯文字纠错可跳过，由 Agent 判断，跳过时须 1-2 句告知用户跳过原因）；重生成检索报告后，第 5 步 `--artifacts` 追加检索报告 `.docx` 文件名。
 
 ## 输出（强制，不可省略）
 

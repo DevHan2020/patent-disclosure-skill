@@ -16,6 +16,15 @@ __pycache__/
 venv/
 *.egg-info/
 
+# 测试运行产物
+tests/_math_test_figures/
+
+# OpenSpec 变更管理
+openspec/
+
+# Opencode 本地配置
+.opencode/
+
 # OS
 .DS_Store
 Thumbs.db

@@ -19,7 +19,8 @@
 3. **查新联动**：若增量改变了技术实质，判断是否需要**补充检索**并更新第三章 3.2 / 区别论述。
 4. **一致性**：合并后执行 `disclosure_self_check.md` 中的 **8.2、8.3** 快速检查；若涉及 **5.4.1 公式/5.5 参数**，须同步核对 **`disclosure_builder.md` §7.6**（符号表、维度下标、5.5 符号列同形）。
 5. **落盘**：将合并后的全文写入 **`{发明名称}_{YYYYMMDDHHmmss}.md`**，再经 `mermaid_render.py` 生成同名 `.docx`（§7.3 第 4 点）。
-6. **对话记录**：按 **`iteration_context.md`**「修订对话记录」在案件目录追加 **`交底书修订对话记录.md`**（优先 **`tools/iteration_dialog_log.py --kind merge`**）。
+6. **对话记录**：按 **`iteration_context.md`**「修订对话记录」在案件目录追加 **`交底书修订对话记录.md`**（优先 **`tools/iteration_dialog_log.py --kind merge`**）；若本轮已重生成检索报告，**`--artifacts` 追加检索报告 `.docx` 文件名**。
+7. **检索报告同步重生成**：若本轮合并作为定稿交付，按 **`iteration_context.md`** 建议执行顺序第 6 步处理检索报告（技术实质变化时须更新专利检索笔记与报告；纯文字微调可跳过，由 Agent 判断，跳过时须 1-2 句告知用户跳过原因）；重生成检索报告后，第 6 步 `--artifacts` 追加检索报告 `.docx` 文件名。
 
 ## 输出（强制，不可省略）
 

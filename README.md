@@ -42,10 +42,10 @@
 <tr><td nowrap width="1%"><strong>交底书成稿</strong></td><td>脱敏模版 + <strong>mermaid</strong> 系统框图与流程图；<code>mermaid_render.py</code> → PNG，默认再出 <strong>.docx</strong></td></tr>
 <tr><td nowrap width="1%"><strong>交付命名</strong></td><td>凡落盘交付：<code>{发明名称}_{YYYYMMDDHHmmss}.md</code> 与同名 <code>.docx</code>（<code>disclosure_builder.md</code> §7.3）</td></tr>
 <tr><td nowrap width="1%"><strong>自检</strong></td><td>逻辑闭环、公式与参数一致（<code>disclosure_self_check.md</code>，不写入正文）</td></tr>
+<tr><td nowrap width="1%"><strong>检索报告</strong></td><td>定稿后同步生成专利检索报告（<code>search_report_builder.md</code> + <code>template_reference.md</code> 附录），走 <code>md_to_docx.py</code>，命名 <code>{发明名称}-检索报告_{YYYYMMDDHHmmss}.docx</code></td></tr>
 <tr><td nowrap width="1%"><strong>迭代</strong></td><td><strong>合并</strong> / <strong>纠正</strong> 另存新文件；<code>交底书修订对话记录.md</code> 逐条追加（<code>iteration_context.md</code>、<code>iteration_dialog_log.py</code>）</td></tr>
 </tbody>
 </table>
-
 **Office 抽取**：`.docx` / `.pptx` 先用本仓库 `docx_to_md.py` / `pptx_to_md.py` 转为 Markdown 再扫描（见 `SKILL.md`）。
 
 **Python 依赖（分文件）**：
@@ -116,6 +116,7 @@ patent-disclosure-skill/
 │   ├── disclosure_preview.md
 │   ├── disclosure_builder.md
 │   ├── disclosure_self_check.md
+│   ├── search_report_builder.md
 │   ├── iteration_context.md
 │   ├── merger.md
 │   ├── correction_handler.md
@@ -135,7 +136,7 @@ patent-disclosure-skill/
 ## 示例
 
 虚构扫描原材料见 [examples/README.md](examples/README.md)（如 `examples/example_batch_job_scheduler/knowledge/`）。  
-专利点、查新笔记、交底书等**完整产物**由流程生成到本地 **`outputs/{案件标识}/`**。
+专利点、专利检索笔记、交底书、检索报告等**完整产物**由流程生成到本地 **`outputs/{案件标识}/`**。
 
 ---
 
@@ -159,7 +160,7 @@ patent-disclosure-skill/
 - [示例案件与原材料说明](examples/README.md)
 - [产品流程与目录约定](docs/PRD.md)
 - [工程结构说明](docs/skill-structure.md)
-- [交底书模版细则](prompts/template_reference.md)
+- [交底书模版细则](prompts/template_reference.md)（含附录：专利检索报告格式参考）
 
 ---
 

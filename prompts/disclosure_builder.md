@@ -125,6 +125,14 @@ Agent **落盘时**即采用上述命名，并在回复中写明路径，便于�
 
 （mermaid 依赖 Node/mmdc、`pip install -r requirements.txt` 见 `tools/README.md`。）
 
+### 7.7.1 检索报告同步生成
+
+- 自检（Step 8）完毕并定稿落盘后，须 **`Read`** **`prompts/search_report_builder.md`** 与 **`prompts/template_reference.md`** 检索报告附录（成对 Read，与 §7.7 同 Step 7 惯例）
+- 基于专利检索笔记（案件目录下 `专利检索笔记.md`）与定稿交底书生成专利检索报告
+- 与交底书同时交付至同一输出目录
+- 命名：`{发明名称}-检索报告_{YYYYMMDDHHmmss}.docx`（见 `search_report_builder.md`）
+- **同一交付回复中**：先交付交底书（含 §7.8 权利要求偏向点交互），再交付检索报告（含申报单位/检索人补填提示）
+
 ## 7.8 交付回复：权利要求偏向点（建议交互，必做）
 
 每次向用户**交付**本技能产出的定稿（已写明 **`{发明名称}_{YYYYMMDDHHmmss}.md` / `.docx` 路径**）时，在**同一条对话回复**中**追加**一段**仅供用户选用**的交互引导（**不得**写入交底书正文、不得出现在 `.md`/`.docx` 内）。

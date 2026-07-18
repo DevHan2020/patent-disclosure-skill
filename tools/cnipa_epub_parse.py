@@ -24,6 +24,11 @@ class EpubSearchHit:
     pub_number: str | None = None
     link: str | None = None
     abstract: str | None = None
+    # 著录项（列表页 div.info 内有则提取，无则 None；由 Agent 按 prior_art_search.md 补全）
+    applicant: str | None = None
+    filing_date: str | None = None
+    application_number: str | None = None
+    publication_date: str | None = None
 
 
 def _html_fragment_to_plain(html_snippet: str) -> str:
@@ -47,6 +52,33 @@ def _extract_abstract_from_item_html(item_html: str) -> str | None:
         return None
     plain = _html_fragment_to_plain(m.group(1))
     return plain if len(plain) >= 4 else None
+
+
+def _extract_dd_value_by_dt(item_html: str, dt_text: str) -> str | None:
+    """从单条 ``div.item`` 内提取指定 ``<dt>`` 文本对应的 ``<dd>`` 纯文本值。
+
+    用于从 ``div.info`` 的 ``<dl><dt>...</dt><dd>...</dd></dl>`` 提取著录项
+    （申请公布日 / 申请号 / 申请日 / 申请人）。合并"全部"折叠 ``div.allinfo``：
+    去掉触发折叠的 ``<a ...>全部</a>`` 链接，保留 ``div.allinfo`` 内完整内容。
+    """
+    dt_escaped = re.escape(dt_text)
+    m = re.search(
+        r'<dt[^>]*>\s*' + dt_escaped + r'\s*[：:]\s*</dt>\s*<dd[^>]*>(.*?)</dd>',
+        item_html,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if not m:
+        return None
+    inner = m.group(1)
+    # 去掉"全部"折叠触发链接（<a ... class="...j-open-allinfo...">全部</a>），保留 div.allinfo 内完整内容
+    inner = re.sub(
+        r'<a[^>]*class="[^"]*j-open-allinfo[^"]*"[^>]*>.*?</a>',
+        '',
+        inner,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    plain = _html_fragment_to_plain(inner)
+    return plain if plain else None
 
 
 def _abs_url(href: str) -> str:
@@ -167,6 +199,11 @@ def _parse_overview_card_layout(html: str) -> list[EpubSearchHit]:
             if m_pub and not pub_number:
                 pub_number = m_pub.group(1).strip()
         abstract = _extract_abstract_from_item_html(item_html)
+        # 著录项（div.info 内 <dl><dt>/<dd>，列表页有则提取，无则 None）
+        publication_date = _extract_dd_value_by_dt(item_html, "申请公布日")
+        application_number = _extract_dd_value_by_dt(item_html, "申请号")
+        filing_date = _extract_dd_value_by_dt(item_html, "申请日")
+        applicant = _extract_dd_value_by_dt(item_html, "申请人")
         if not title and not pub_number and not link:
             continue
         raw = "|".join(
@@ -179,6 +216,10 @@ def _parse_overview_card_layout(html: str) -> list[EpubSearchHit]:
                 pub_number=pub_number,
                 link=link,
                 abstract=abstract,
+                applicant=applicant,
+                filing_date=filing_date,
+                application_number=application_number,
+                publication_date=publication_date,
             )
         )
     seen: set[str] = set()
